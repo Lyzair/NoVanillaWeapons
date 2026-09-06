@@ -41,17 +41,6 @@ internal static class NoVanillaWeapons
             thingDef.tradeTags?.Clear();
         }
 
-        for (var i = vanillaWeapons.Count - 1; i > 0; i--)
-        {
-            if (vanillaWeapons[i].weaponTags?.Any(tag => tag.Contains("Mechanoid")) == true)
-            {
-                continue;
-            }
-
-            GenGeneric.InvokeStaticMethodOnGenericType(typeof(DefDatabase<>), typeof(ThingDef), "Remove",
-                vanillaWeapons[i]);
-        }
-
         DefDatabase<ThingDef>.ResolveAllReferences();
 
         var weaponRecipes = from recipe in DefDatabase<RecipeDef>.AllDefsListForReading
@@ -70,6 +59,6 @@ internal static class NoVanillaWeapons
         var vanillaNames = new List<string>();
         vanillaWeapons.ForEach(def => vanillaNames.Add(def.label));
         Log.Message(
-            $"[NoVanillaWeapons]: Removed {vanillaWeapons.Count} vanilla weapons: {string.Join(",", vanillaNames)}");
+            $"[NoVanillaWeapons]: Disabled {vanillaWeapons.Count} vanilla weapons: {string.Join(",", vanillaNames)}");
     }
 }
